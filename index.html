@@ -1,0 +1,65 @@
+// APP FELÍCIOLOG - VERSÃO PROFISSIONAL (React Native / Expo) // Copie este código para o site https://expo.dev para gerar APK
+
+import React, { useState } from 'react'; import { View, Text, TextInput, TouchableOpacity, FlatList, StyleSheet } from 'react-native';
+
+export default function App() { const [dados, setDados] = useState([]); const [form, setForm] = useState({ cliente: '', rota: '', tipo: '', valor: '', status: 'Em trânsito' });
+
+const adicionar = () => { if (!form.cliente) return; setDados([...dados, { ...form, id: Date.now() }]); setForm({ cliente: '', rota: '', tipo: '', valor: '', status: 'Em trânsito' }); };
+
+return ( <View style={styles.container}> <Text style={styles.titulo}>Felíciolog</Text>
+
+<TextInput
+    placeholder="Cliente"
+    placeholderTextColor="#ccc"
+    style={styles.input}
+    value={form.cliente}
+    onChangeText={(v) => setForm({ ...form, cliente: v })}
+  />
+
+  <TextInput
+    placeholder="Rota (Manaus → Interior)"
+    placeholderTextColor="#ccc"
+    style={styles.input}
+    value={form.rota}
+    onChangeText={(v) => setForm({ ...form, rota: v })}
+  />
+
+  <TextInput
+    placeholder="Tipo (Fluvial/Aéreo/Rodoviário)"
+    placeholderTextColor="#ccc"
+    style={styles.input}
+    value={form.tipo}
+    onChangeText={(v) => setForm({ ...form, tipo: v })}
+  />
+
+  <TextInput
+    placeholder="Valor do frete"
+    placeholderTextColor="#ccc"
+    style={styles.input}
+    keyboardType="numeric"
+    value={form.valor}
+    onChangeText={(v) => setForm({ ...form, valor: v })}
+  />
+
+  <TouchableOpacity style={styles.botao} onPress={adicionar}>
+    <Text style={styles.botaoTexto}>Adicionar Embarque</Text>
+  </TouchableOpacity>
+
+  <FlatList
+    data={dados}
+    keyExtractor={(item) => item.id.toString()}
+    renderItem={({ item }) => (
+      <View style={styles.card}>
+        <Text style={styles.texto}>Cliente: {item.cliente}</Text>
+        <Text style={styles.texto}>Rota: {item.rota}</Text>
+        <Text style={styles.texto}>Tipo: {item.tipo}</Text>
+        <Text style={styles.texto}>Valor: R$ {item.valor}</Text>
+        <Text style={styles.status}>{item.status}</Text>
+      </View>
+    )}
+  />
+</View>
+
+); }
+
+const styles = StyleSheet.create({ container: { flex: 1, backgroundColor: '#0b1f3a', padding: 20 }, titulo: { color: '#00ff88', fontSize: 28, fontWeight: 'bold', marginBottom: 20 }, input: { backgroundColor: '#122b4d', color: '#fff', padding: 10, marginBottom: 10, borderRadius: 8 }, botao: { backgroundColor: '#00ff88', padding: 15, borderRadius: 10, marginBottom: 20 }, botaoTexto: { textAlign: 'center', fontWeight: 'bold' }, card: { backgroundColor: '#122b4d', padding: 15, borderRadius: 10, marginBottom: 10 }, texto: { color: '#fff' }, status: { color: '#00ff88', fontWeight: 'bold' } });
